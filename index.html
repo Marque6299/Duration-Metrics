@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duration Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .header-title h1 {
+      font-size: 36px;
+      color: #1e293b;
+    }
+
+    .header p {
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .icon-large {
+      width: 40px;
+      height: 40px;
+    }
+
+    .category-section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .btn-blue {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-blue:hover {
+      background: #1d4ed8;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .btn-green {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: #15803d;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .category-card {
+      padding: 24px;
+      border-radius: 12px;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .category-card.active {
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
+    }
+
+    .card-title {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .card-value {
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .card-time {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .card-percentage {
+      font-size: 12px;
+      opacity: 0.75;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .filter-notice {
+      margin-top: 16px;
+      background: #dbeafe;
+      border-left: 4px solid #2563eb;
+      padding: 16px;
+      border-radius: 8px;
+      color: #1e40af;
+      font-weight: 500;
+    }
+
+    .filter-notice button {
+      background: none;
+      border: none;
+      color: #2563eb;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 12px;
+      font-size: 14px;
+    }
+
+    .input-form {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .form-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 16px 24px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .filter-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .filter-select {
+      padding: 6px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .entry-count {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: #1e293b;
+      color: white;
+    }
+
+    th {
+      padding: 16px 24px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    th.text-right {
+      text-align: right;
+    }
+
+    th.text-center {
+      text-align: center;
+    }
+
+    td {
+      padding: 16px 24px;
+      font-size: 14px;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    td.text-right {
+      text-align: right;
+    }
+
+    td.text-center {
+      text-align: center;
+    }
+
+    tr:hover {
+      background: #f8fafc;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tr:nth-child(even):hover {
+      background: #f1f5f9;
+    }
+
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: #94a3b8;
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      opacity: 0.3;
+    }
+
+    .empty-state p {
+      font-size: 18px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .icon-btn {
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .icon-btn.edit {
+      color: #2563eb;
+    }
+
+    .icon-btn.edit:hover {
+      background: #dbeafe;
+    }
+
+    .icon-btn.delete {
+      color: #dc2626;
+    }
+
+    .icon-btn.delete:hover {
+      background: #fee2e2;
+    }
+
+    .icon-btn.save {
+      color: #16a34a;
+    }
+
+    .icon-btn.save:hover {
+      background: #dcfce7;
+    }
+
+    .icon-btn.cancel {
+      color: #64748b;
+    }
+
+    .icon-btn.cancel:hover {
+      background: #f1f5f9;
+    }
+
+    .edit-input {
+      padding: 4px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .edit-cell {
+      display: flex;
+      gap: 8px;
+    }
+
+    .summary-footer {
+      margin-top: 24px;
+      background: #1e293b;
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-item {
+      text-align: center;
+    }
+
+    .summary-label {
+      font-size: 14px;
+      opacity: 0.75;
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    #csv-import {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .summary-footer {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-title">
+        <svg class="icon-large" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2563eb">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <h1>Duration Calculator</h1>
+      </div>
+      <p>Track and calculate time durations across different categories</p>
+    </div>
+
+    <!-- Category Cards -->
+    <div id="categorySection" class="category-section" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          Category Analytics
+        </h2>
+        <div class="button-group">
+          <label for="csv-import" class="btn btn-green">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            Import CSV
+          </label>
+          <input type="file" id="csv-import" accept=".csv">
+          <button id="exportBtn" class="btn btn-blue">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+      <div id="filterNotice" style="display: none;"></div>
+    </div>
+
+    <!-- Input Form -->
+    <div class="input-form">
+      <h2 class="form-title">Add New Entry</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Start Date</label>
+          <input type="date" id="startDate" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Start Time</label>
+          <input type="time" id="startTime" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Date</label>
+          <input type="date" id="endDate" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Time</label>
+          <input type="time" id="endTime" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <input type="text" id="category" class="form-input" placeholder="e.g., Work, Study">
+        </div>
+        <div class="form-group" style="justify-content: flex-end;">
+          <button id="addBtn" class="btn btn-blue" style="width: 100%;">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Entry
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <div id="tableHeader" class="table-header" style="display: none;">
+        <div class="filter-group">
+          <span class="filter-label">Filter by category:</span>
+          <select id="filterSelect" class="filter-select">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <span id="entryCount" class="entry-count"></span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Start Date & Time</th>
+              <th>End Date & Time</th>
+              <th>Category</th>
+              <th class="text-right">Duration (seconds)</th>
+              <th class="text-right">Formatted</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="6" class="empty-state">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <p>No entries yet. Add your first duration entry above!</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Summary Footer -->
+    <div id="summaryFooter" class="summary-footer" style="display: none;">
+      <div class="summary-item">
+        <div class="summary-label">Total Entries</div>
+        <div id="totalEntries" class="summary-value">0</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Total Duration</div>
+        <div id="totalDuration" class="summary-value">0s</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let entries = [];
+    let editingId = null;
+    let filterCategory = 'all';
+
+    const colors = [
+      'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+      'linear-gradient(135deg, #a855f7 0%, #9333ea 100%)',
+      'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
+      'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+      'linear-gradient(135deg, #eab308 0%, #ca8a04 100%)',
+      'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+      'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
+      'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)'
+    ];
+
+    // Calculate duration
+    function calculateDuration(startDate, startTime, endDate, endTime) {
+      if (!startDate || !startTime || !endDate || !endTime) return 0;
+      
+      const start = new Date(`${startDate}T${startTime}`);
+      const end = new Date(`${endDate}T${endTime}`);
+      
+      const durationMs = end - start;
+      return Math.floor(durationMs / 1000);
+    }
+
+    // Format time
+    function formatTime(seconds) {
+      if (seconds < 0) return '0s';
+      
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor((seconds % 86400) / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+      
+      const parts = [];
+      if (days > 0) parts.push(`${days}d`);
+      if (hours > 0) parts.push(`${hours}h`);
+      if (minutes > 0) parts.push(`${minutes}m`);
+      if (secs > 0 || parts.length === 0) parts.push(`${secs}s`);
+      
+      return parts.join(' ');
+    }
+
+    // Get category totals
+    function getCategoryTotals() {
+      const totals = {};
+      entries.forEach(entry => {
+        const cat = entry.category || 'Uncategorized';
+        if (!totals[cat]) {
+          totals[cat] = 0;
+        }
+        totals[cat] += entry.duration;
+      });
+      return totals;
+    }
+
+    // Add entry
+    document.getElementById('addBtn').addEventListener('click', () => {
+      const startDate = document.getElementById('startDate').value;
+      const startTime = document.getElementById('startTime').value;
+      const endDate = document.getElementById('endDate').value;
+      const endTime = document.getElementById('endTime').value;
+      const category = document.getElementById('category').value || 'Uncategorized';
+
+      if (!startDate || !startTime || !endDate || !endTime) {
+        alert('Please fill in all date and time fields');
+        return;
+      }
+
+      const duration = calculateDuration(startDate, startTime, endDate, endTime);
+
+      if (duration < 0) {
+        alert('End date/time must be after start date/time');
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        startDate,
+        startTime,
+        endDate,
+        endTime,
+        category,
+        duration
+      };
+
+      entries.push(entry);
+      
+      // Clear form
+      document.getElementById('startDate').value = '';
+      document.getElementById('startTime').value = '';
+      document.getElementById('endDate').value = '';
+      document.getElementById('endTime').value = '';
+      document.getElementById('category').value = '';
+
+      render();
+    });
+
+    // Delete entry
+    function deleteEntry(id) {
+      entries = entries.filter(e => e.id !== id);
+      render();
+    }
+
+    // Start edit
+    function startEdit(id) {
+      editingId = id;
+      render();
+    }
+
+    // Cancel edit
+    function cancelEdit() {
+      editingId = null;
+      render();
+    }
+
+    // Save edit
+    function saveEdit(id) {
+      const startDate = document.getElementById(`edit-start-date-${id}`).value;
+      const startTime = document.getElementById(`edit-start-time-${id}`).value;
+      const endDate = document.getElementById(`edit-end-date-${id}`).value;
+      const endTime = document.getElementById(`edit-end-time-${id}`).value;
+      const category = document.getElementById(`edit-category-${id}`).value;
+
+      if (!startDate || !startTime || !endDate || !endTime) {
+        alert('Please fill in all date and time fields');
+        return;
+      }
+
+      const duration = calculateDuration(startDate, startTime, endDate, endTime);
+
+      if (duration < 0) {
+        alert('End date/time must be after start date/time');
+        return;
+      }
+
+      entries = entries.map(e => 
+        e.id === id 
+          ? { ...e, startDate, startTime, endDate, endTime, category: category || 'Uncategorized', duration }
+          : e
+      );
+
+      editingId = null;
+      render();
+    }
+
+    // Export CSV
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const headers = ['Start Date', 'Start Time', 'End Date', 'End Time', 'Category', 'Duration (seconds)'];
+      const rows = entries.map(e => [
+        e.startDate,
+        e.startTime,
+        e.endDate,
+        e.endTime,
+        e.category,
+        e.duration
+      ]);
+      
+      const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `duration-log-${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+    });
+
+    // Import CSV
+    document.getElementById('csv-import').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const text = event.target.result;
+        const lines = text.split('\n').slice(1);
+        
+        const imported = lines
+          .filter(line => line.trim())
+          .map((line, index) => {
+            const [startDate, startTime, endDate, endTime, category, duration] = line.split(',');
+            return {
+              id: Date.now() + index,
+              startDate: startDate?.trim(),
+              startTime: startTime?.trim(),
+              endDate: endDate?.trim(),
+              endTime: endTime?.trim(),
+              category: category?.trim() || 'Uncategorized',
+              duration: parseInt(duration) || 0
+            };
+          })
+          .filter(e => e.startDate && e.startTime && e.endDate && e.endTime);
+
+        entries = [...entries, ...imported];
+        render();
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Filter change
+    document.getElementById('filterSelect').addEventListener('change', (e) => {
+      filterCategory = e.target.value;
+      render();
+    });
+
+    // Render categories
+    function renderCategories() {
+      const categoryTotals = getCategoryTotals();
+      const totalDuration = Object.values(categoryTotals).reduce((a, b) => a + b, 0);
+      
+      if (Object.keys(categoryTotals).length === 0) {
+        document.getElementById('categorySection').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('categorySection').style.display = 'block';
+      
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = '';
+
+      Object.entries(categoryTotals).forEach(([category, total], index) => {
+        const percentage = ((total / totalDuration) * 100).toFixed(1);
+        const card = document.createElement('div');
+        card.className = 'category-card';
+        if (filterCategory === category) {
+          card.classList.add('active');
+        }
+        card.style.background = colors[index % colors.length];
+        card.onclick = () => {
+          filterCategory = filterCategory === category ? 'all' : category;
+          document.getElementById('filterSelect').value = filterCategory;
+          render();
+        };
+
+        card.innerHTML = `
+          <div class="card-title">${category}</div>
+          <div class="card-value">${total.toLocaleString()}s</div>
+          <div class="card-time">${formatTime(total)}</div>
+          <div class="card-percentage">${percentage}% of total time</div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Filter notice
+      const filterNotice = document.getElementById('filterNotice');
+      if (filterCategory !== 'all') {
+        filterNotice.style.display = 'block';
+        filterNotice.className = 'filter-notice';
+        filterNotice.innerHTML = `
+          Filtering by: <strong>${filterCategory}</strong>
+          <button onclick="filterCategory='all'; document.getElementById('filterSelect').value='all'; render();">Clear filter</button>
+        `;
+      } else {
+        filterNotice.style.display = 'none';
+      }
+    }
+
+    // Render table
+    function renderTable() {
+      const filteredEntries = filterCategory === 'all' 
+        ? entries 
+        : entries.filter(e => e.category === filterCategory);
+
+      const tbody = document.getElementById('tableBody');
+      
+      if (entries.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-state">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <p>No entries yet. Add your first duration entry above!</p>
+            </td>
+          </tr>
+        `;
+        document.getElementById('tableHeader').style.display = 'none';
+        document.getElementById('summaryFooter').style.display = 'none';
+        return;
+      }
+
+      if (filteredEntries.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-state">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <p>No entries match the selected filter.</p>
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filteredEntries.map((entry, index) => {
+          if (editingId === entry.id) {
+            return `
+              <tr>
+                <td>
+                  <div class="edit-cell">
+                    <input type="date" id="edit-start-date-${entry.id}" value="${entry.startDate}" class="edit-input" style="width: 130px;">
+                    <input type="time" id="edit-start-time-${entry.id}" value="${entry.startTime}" class="edit-input" style="width: 100px;">
+                  </div>
+                </td>
+                <td>
+                  <div class="edit-cell">
+                    <input type="date" id="edit-end-date-${entry.id}" value="${entry.endDate}" class="edit-input" style="width: 130px;">
+                    <input type="time" id="edit-end-time-${entry.id}" value="${entry.endTime}" class="edit-input" style="width: 100px;">
+                  </div>
+                </td>
+                <td>
+                  <input type="text" id="edit-category-${entry.id}" value="${entry.category}" class="edit-input">
+                </td>
+                <td colspan="2" class="text-center" style="color: #94a3b8; font-style: italic;">Editing...</td>
+                <td class="text-center">
+                  <div class="action-buttons">
+                    <button class="icon-btn save" onclick="saveEdit(${entry.id})" title="Save changes">
+                      <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </button>
+                    <button class="icon-btn cancel" onclick="cancelEdit()" title="Cancel">
+                      <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }
+          
+          return `
+            <tr>
+              <td>${entry.startDate} ${entry.startTime}</td>
+              <td>${entry.endDate} ${entry.endTime}</td>
+              <td><span class="category-badge">${entry.category}</span></td>
+              <td class="text-right" style="font-weight: 600; color: #1e293b;">${entry.duration.toLocaleString()}</td>
+              <td class="text-right">${formatTime(entry.duration)}</td>
+              <td class="text-center">
+                <div class="action-buttons">
+                  <button class="icon-btn edit" onclick="startEdit(${entry.id})" title="Edit entry">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                      <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                  </button>
+                  <button class="icon-btn delete" onclick="deleteEntry(${entry.id})" title="Delete entry">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <polyline points="3 6 5 6 21 6"/>
+                      <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Update table header
+      document.getElementById('tableHeader').style.display = 'flex';
+      document.getElementById('entryCount').textContent = `Showing ${filteredEntries.length} of ${entries.length} entries`;
+
+      // Update filter select
+      const filterSelect = document.getElementById('filterSelect');
+      const allCategories = [...new Set(entries.map(e => e.category))].sort();
+      filterSelect.innerHTML = '<option value="all">All Categories</option>' + 
+        allCategories.map(cat => `<option value="${cat}" ${filterCategory === cat ? 'selected' : ''}>${cat}</option>`).join('');
+
+      // Update summary
+      const categoryTotals = getCategoryTotals();
+      const totalDuration = Object.values(categoryTotals).reduce((a, b) => a + b, 0);
+      
+      document.getElementById('summaryFooter').style.display = 'flex';
+      document.getElementById('totalEntries').textContent = entries.length;
+      document.getElementById('totalDuration').textContent = totalDuration.toLocaleString() + 's';
+    }
+
+    // Main render
+    function render() {
+      renderCategories();
+      renderTable();
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
